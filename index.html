@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Open When... Capsule 💌</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; background: #0f172a; color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center;
+      min-height: 100vh; padding: 24px 16px;
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 4px; color: #38bdf8; }
+    p.sub { font-size: 0.9rem; color: #94a3b8; margin-top: 0; margin-bottom: 20px; text-align: center; }
+    .cards {
+      display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 400px;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+      padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.2s;
+    }
+    .card:active { transform: scale(0.98); }
+    .card:hover { border-color: #38bdf8; }
+    .card-title { font-weight: bold; font-size: 1.05rem; display: flex; justify-content: space-between; }
+    .card-body {
+      display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #334155;
+      font-size: 0.92rem; line-height: 1.55; color: #e2e8f0;
+    }
+    .card.open .card-body { display: block; }
+    .hug-btn {
+      margin-top: 24px; background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff; border: none; padding: 15px 28px; border-radius: 999px;
+      font-size: 1rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+    }
+    #hugToast {
+      margin-top: 12px; font-size: 0.9rem; color: #f472b6; height: 22px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💌 Open When...</h1>
+  <p class="sub">Bookmark this page and tap a card whenever you need it.</p>
+
+  <div class="cards">
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="card-title"><span>😮‍💨 Open when you're stressed</span><span>▼</span></div>
+      <div class="card-body">
+        Take one slow deep breath in for 4 seconds... hold for 4... and breathe out for 4.<br><br>
+        You don't have to solve everything tonight. You are doing way better than you think, and I'm super proud of you.
+      </div>
+    </div>
+
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="card-title"><span>🥺 Open when you miss me</span><span>▼</span></div>
+      <div class="card-body">
+        Chances are I'm already thinking about you right now too! Send me a random text or meme—I'll reply as soon as I can. ❤️
+      </div>
+    </div>
+
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="card-title"><span>🌙 Open when you can't sleep</span><span>▼</span></div>
+      <div class="card-body">
+        Put your phone on dim, rest your eyes, and imagine we're just hanging out somewhere peaceful with zero worries tomorrow. Goodnight! ✨
+      </div>
+    </div>
+
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="card-title"><span>😂 Open when you need a smile</span><span>▼</span></div>
+      <div class="card-body">
+        Fun fact: Out of 8 billion people in the world, you're still my favorite notification on my phone. Never forget that!
+      </div>
+    </div>
+  </div>
+
+  <button class="hug-btn" onclick="sendHug()">🤗 Tap for a Virtual Hug</button>
+  <div id="hugToast"></div>
+
+  <script>
+    function sendHug() {
+      if (navigator.vibrate) {
+        navigator.vibrate([150, 80, 250]);
+      }
+      const toast = document.getElementById('hugToast');
+      toast.textContent = "💖 Tight virtual hug delivered!";
+      setTimeout(() => { toast.textContent = ""; }, 3000);
+    }
+  </script>
+</body>
+</html>
